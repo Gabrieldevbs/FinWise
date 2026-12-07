@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\FinWise.Communication\FinWise.Communication.csproj" />
+    <ProjectReference Include="..\..\shared\FinWise.Exception\FinWise.Exception.csproj" />
+    <ProjectReference Include="..\FinWise.Application\FinWise.Application.csproj" />
+    <ProjectReference Include="..\FinWise.Infra\FinWise.Infra.csproj" />
+  </ItemGroup>
+
+</Project>

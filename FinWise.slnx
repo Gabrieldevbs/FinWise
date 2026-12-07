@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/FinWise.Application/FinWise.Application.csproj" Id="28cbbc29-a4de-4151-99b9-c881a237d6b4" />
+    <Project Path="src/backend/FinWise.Domain/FinWise.Domain.csproj" Id="e448d05d-bee2-489a-8feb-be0b4a3c0c19" />
+    <Project Path="src/backend/FinWise.Infra/FinWise.Infra.csproj" Id="cc79cc2e-76a3-4186-9acc-ef8736886b93" />
+    <Project Path="src/backend/FinWise.API/FinWise.API.csproj" />
+  </Folder>
+  <Folder Name="/src/shared/">
+    <Project Path="src/shared/FinWise.Communication/FinWise.Communication.csproj" Id="544b40b6-4d18-40ff-8394-50f01645d792" />
+    <Project Path="src/shared/FinWise.Exception/FinWise.Exception.csproj" Id="ac18e926-ea1d-415e-beb7-9c00949e81c8" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
