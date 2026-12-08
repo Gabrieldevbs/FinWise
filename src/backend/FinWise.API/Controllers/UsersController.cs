@@ -1,4 +1,5 @@
-﻿using FinWise.Communication.Requests;
+﻿using FinWise.Application.UseCase.User.Register;
+using FinWise.Communication.Requests;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinWise.API.Controllers
@@ -16,6 +17,10 @@ namespace FinWise.API.Controllers
         public IActionResult RegisterUserAccount([FromBody] RequestRegisterUserAccountJson Request) 
         {
             // Lógica para registrar um usuário...
+
+            // Usando o UseCase como regra para registrar o usuário
+            var UseCase = new UserRegisterAccountUseCase();
+            UseCase.ExecuteRegisterAccount(Request);
 
             return Created();
         }
