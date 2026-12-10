@@ -29,6 +29,13 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.RequestCultureProviders = [new AcceptLanguageHeaderRequestCultureProvider()];
 });
 
+
+//Aqui eu estou adicionando o filtro de exceção personalizado ExceptionFilter ao pipeline de requisições da aplicação.
+builder.Services.AddMvc(options =>
+{
+    options.Filters.Add<FinWise.API.Controllers.Filters.ExceptionFilter>();
+});
+
 var app = builder.Build();
 
 //Aqui eu estou obtendo as opções de localização configuradas anteriormente e aplicando-as ao pipeline de requisições da aplicação.

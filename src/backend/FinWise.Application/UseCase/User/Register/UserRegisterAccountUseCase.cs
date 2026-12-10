@@ -1,4 +1,5 @@
 ﻿using FinWise.Communication.Requests;
+using FinWise.Exception.ExceptionBase;
 
 namespace FinWise.Application.UseCase.User.Register
 {
@@ -11,6 +12,15 @@ namespace FinWise.Application.UseCase.User.Register
 
             var RegisterValidator = new UserRegisterAccountValidator(Request);
             var Result = RegisterValidator.Validate(Request);
+
+            if (!Result.IsValid)
+            {
+                //Estou pegando todas as mensagens de erro de validação e armazenando em uma lista de strings para passar
+                //como parâmetro para a exceção personalizada ErrorOnValidationException, que será lançada em caso de falha na validação.
+                var MessageErrors = Result.Errors.Select(e => e.ErrorMessage).ToList();
+
+                throw new ErrorOnValidationException(MessageErrors);
+            }
         }
     }
 }
