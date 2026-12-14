@@ -1,11 +1,20 @@
 ﻿using FinWise.Communication.Requests;
 using FinWise.Exception.ExceptionBase;
+using Mapster;
 
 namespace FinWise.Application.UseCase.User.Register
 {
     public class UserRegisterAccountUseCase
     {
         public void ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
+        {
+            ValidateAndThrowOnFailure(Request);
+
+            var NewUser = Request.Adapt<Domain.Entities.Users>();
+
+        }
+
+        private void ValidateAndThrowOnFailure(RequestRegisterUserAccountJson Request)
         {
             /* Regra de negócio para registrar o usuário, como validações,
                persistência no banco de dados, etc. */
@@ -22,5 +31,5 @@ namespace FinWise.Application.UseCase.User.Register
                 throw new ErrorOnValidationException(MessageErrors);
             }
         }
-    }
+        }
 }
