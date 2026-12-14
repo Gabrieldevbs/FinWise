@@ -14,12 +14,11 @@ namespace FinWise.API.Controllers
            do corpo da requisição */
 
         [HttpPost]
-        public IActionResult RegisterUserAccount([FromBody] RequestRegisterUserAccountJson Request) 
+        public IActionResult RegisterUserAccount([FromBody] RequestRegisterUserAccountJson Request, [FromServices] IUserRegisterAccountUseCase UseCase) 
         {
             // Lógica para registrar um usuário...
 
             // Usando o UseCase como regra para registrar o usuário
-            var UseCase = new UserRegisterAccountUseCase();
             UseCase.ExecuteRegisterAccount(Request);
 
             return Created();

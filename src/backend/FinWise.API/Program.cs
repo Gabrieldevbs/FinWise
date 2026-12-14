@@ -1,3 +1,5 @@
+using FinWise.Application;
+using FinWise.Infra;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Options;
 using System.Globalization;
@@ -9,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen(); //Adicionar o Swagger para gerar a documentação da API.
+builder.Services.AddApplication(); // Adiciona as dependências do projeto Application.
+builder.Services.AddInfra(); // Adiciona as dependências do projeto Infra.
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
