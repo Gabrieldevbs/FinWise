@@ -1,16 +1,25 @@
 ﻿using FinWise.Communication.Requests;
+using FinWise.Domain.Security.PasswordHashing;
 using FinWise.Exception.ExceptionBase;
 using Mapster;
 
 namespace FinWise.Application.UseCase.User.Register
 {
-    public class UserRegisterAccountUseCase
+    public class UserRegisterAccountUseCase : IUserRegisterAccountUseCase
     {
+        private readonly IPasswordHasher _passwordHasher;
+        public UserRegisterAccountUseCase(IPasswordHasher passwordHasher)
+        {
+            _passwordHasher = passwordHasher;            
+        }
+
         public void ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
         {
             ValidateAndThrowOnFailure(Request);
 
             var NewUser = Request.Adapt<Domain.Entities.Users>();
+
+            NewUser.Password = _passwordHasher.HashPassword(Request.Password);
 
         }
 
