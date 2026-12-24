@@ -61,6 +61,15 @@ namespace FinWise.Exception {
         }
         
         /// <summary>
+        ///   Consulta uma cadeia de caracteres localizada semelhante a Oops! Email already in use..
+        /// </summary>
+        public static string EMAIL_IN_USE {
+            get {
+                return ResourceManager.GetString("EMAIL_IN_USE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Consulta uma cadeia de caracteres localizada semelhante a Unknown Error.
         /// </summary>
         public static string UNKNOWN_ERROR {
