@@ -1,6 +1,6 @@
 ﻿namespace FinWise.Domain.Entities
 {
-    public class Users
+    public class User
     {
         public Guid Id { get; private set; } = Guid.CreateVersion7();
         public string Name { get; set; } = string.Empty;

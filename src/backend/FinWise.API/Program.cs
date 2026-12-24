@@ -8,11 +8,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.Converters.Add(new FinWise.API.Converters.StringConverter());
+}); //Adiciona o suporte a controladores e configura as opções de serialização JSON, incluindo um conversor personalizado para strings.
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen(); //Adicionar o Swagger para gerar a documentação da API.
 builder.Services.AddApplication(); // Adiciona as dependências do projeto Application.
-builder.Services.AddInfra(); // Adiciona as dependências do projeto Infra.
+builder.Services.AddInfra(builder.Configuration); // Adiciona as dependências do projeto Infra.
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
@@ -38,6 +41,11 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 builder.Services.AddMvc(options =>
 {
     options.Filters.Add<FinWise.API.Controllers.Filters.ExceptionFilter>();
+});
+
+builder.Services.AddRouting(options =>
+{
+    options.LowercaseUrls = true; //Aqui eu estou configurando a aplicação para gerar URLs em letras minúsculas.
 });
 
 var app = builder.Build();

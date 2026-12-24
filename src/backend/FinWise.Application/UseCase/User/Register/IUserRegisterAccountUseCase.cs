@@ -4,6 +4,6 @@ namespace FinWise.Application.UseCase.User.Register
 {
     public interface IUserRegisterAccountUseCase
     {
-        public void ExecuteRegisterAccount(RequestRegisterUserAccountJson Request);
+        public Task ExecuteRegisterAccount(RequestRegisterUserAccountJson Request);
     }
 }
