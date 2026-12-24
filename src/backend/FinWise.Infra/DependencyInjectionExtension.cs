@@ -20,8 +20,9 @@ namespace FinWise.Infra
                 // Services.AddScoped<IMeuServico, MeuServico>();
                 Services.AddScoped<IPasswordHasher, Argon2PasswordHasher>();
                 Services.AddScoped<IUserWriteOnlyRepository, UserRepository>();
+                Services.AddScoped<IUserReadOnlyRepository, UserRepository>();
                 Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
+                
                 var ConnectionString = Config.GetConnectionString("DbConnection")!;
 
                 Services.AddDbContext<FinWiseDBContext>(options =>

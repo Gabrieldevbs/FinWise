@@ -3,6 +3,7 @@ using FinWise.Communication.Responses;
 using FinWise.Domain.Repositories;
 using FinWise.Domain.Repositories.User;
 using FinWise.Domain.Security.PasswordHashing;
+using FinWise.Exception;
 using FinWise.Exception.ExceptionBase;
 using Mapster;
 
@@ -13,18 +14,20 @@ namespace FinWise.Application.UseCase.User.Register
         private readonly IPasswordHasher _passwordHasher;
         private readonly IUserWriteOnlyRepository _userWriteOnlyRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IUserReadOnlyRepository _userReadOnlyRepository;
         public UserRegisterAccountUseCase(IPasswordHasher passwordHasher,
             IUserWriteOnlyRepository UserWriteOnlyRepository,
-            IUnitOfWork UnitOfWork)
+            IUnitOfWork UnitOfWork, IUserReadOnlyRepository UserReadOnlyRepository)
         {
             _passwordHasher = passwordHasher;
             _userWriteOnlyRepository = UserWriteOnlyRepository;
             _unitOfWork = UnitOfWork;
+            _userReadOnlyRepository = UserReadOnlyRepository;
         }
 
         public async Task<ResponseRegisteredUserJson> ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
         {
-            ValidateAndThrowOnFailure(Request);
+            await ValidateAndThrowOnFailure(Request);
 
             var NewUser = Request.Adapt<Domain.Entities.User>();
 
@@ -41,13 +44,20 @@ namespace FinWise.Application.UseCase.User.Register
             };
         }
 
-        private void ValidateAndThrowOnFailure(RequestRegisterUserAccountJson Request)
+        private async Task ValidateAndThrowOnFailure(RequestRegisterUserAccountJson Request)
         {
             /* Regra de negócio para registrar o usuário, como validações,
                persistência no banco de dados, etc. */
 
             var RegisterValidator = new UserRegisterAccountValidator(Request);
             var Result = RegisterValidator.Validate(Request);
+
+            var EmailAlreadyExists = await _userReadOnlyRepository.ExistActiveUserWithEmail(Request.Email);
+
+            if (EmailAlreadyExists)
+            {
+                Result.Errors.Add(new FluentValidation.Results.ValidationFailure(string.Empty, ResourceMessagesException.EMAIL_IN_USE));
+            }
 
             if (!Result.IsValid)
             {
