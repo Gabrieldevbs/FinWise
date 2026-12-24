@@ -1,7 +1,4 @@
 ﻿using FinWise.Domain.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FinWise.Infra.DataAccess
 {
