@@ -1,4 +1,6 @@
 ﻿using FinWise.Communication.Requests;
+using FinWise.Domain.Repositories;
+using FinWise.Domain.Repositories.User;
 using FinWise.Domain.Security.PasswordHashing;
 using FinWise.Exception.ExceptionBase;
 using Mapster;
@@ -8,18 +10,29 @@ namespace FinWise.Application.UseCase.User.Register
     public class UserRegisterAccountUseCase : IUserRegisterAccountUseCase
     {
         private readonly IPasswordHasher _passwordHasher;
-        public UserRegisterAccountUseCase(IPasswordHasher passwordHasher)
+        private readonly IUserWriteOnlyRepository _userWriteOnlyRepository;
+        private readonly IUnitOfWork _unitOfWork;
+        public UserRegisterAccountUseCase(IPasswordHasher passwordHasher,
+            IUserWriteOnlyRepository UserWriteOnlyRepository,
+            IUnitOfWork UnitOfWork)
         {
-            _passwordHasher = passwordHasher;            
+            _passwordHasher = passwordHasher;
+            _userWriteOnlyRepository = UserWriteOnlyRepository;
+            _unitOfWork = UnitOfWork;
         }
 
-        public void ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
+        public async Task ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
         {
             ValidateAndThrowOnFailure(Request);
 
-            var NewUser = Request.Adapt<Domain.Entities.Users>();
+            var NewUser = Request.Adapt<Domain.Entities.User>();
 
             NewUser.Password = _passwordHasher.HashPassword(Request.Password);
+
+            //Serve para persistir o usuário no banco de dados, chamando o método Add do repositório IUserWriteOnlyRepository.
+            await _userWriteOnlyRepository.Add(NewUser);
+
+            await _unitOfWork.Commit(); //Serve para salvar as alterações no banco de dados, chamando o método Commit do UnitOfWork.
 
         }
 

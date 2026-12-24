@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FinWise.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class UsersController : ControllerBase
     {
@@ -14,12 +14,12 @@ namespace FinWise.API.Controllers
            do corpo da requisição */
 
         [HttpPost]
-        public IActionResult RegisterUserAccount([FromBody] RequestRegisterUserAccountJson Request, [FromServices] IUserRegisterAccountUseCase UseCase) 
+        public async Task<IActionResult> RegisterUserAccount([FromBody] RequestRegisterUserAccountJson Request, [FromServices] IUserRegisterAccountUseCase UseCase) 
         {
             // Lógica para registrar um usuário...
 
             // Usando o UseCase como regra para registrar o usuário
-            UseCase.ExecuteRegisterAccount(Request);
+            await UseCase.ExecuteRegisterAccount(Request);
 
             return Created();
         }
