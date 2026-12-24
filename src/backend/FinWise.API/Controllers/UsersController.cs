@@ -1,5 +1,6 @@
 ﻿using FinWise.Application.UseCase.User.Register;
 using FinWise.Communication.Requests;
+using FinWise.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinWise.API.Controllers
@@ -14,14 +15,16 @@ namespace FinWise.API.Controllers
            do corpo da requisição */
 
         [HttpPost]
+        [ProducesResponseType(typeof(ResponseRegisteredUserJson), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> RegisterUserAccount([FromBody] RequestRegisterUserAccountJson Request, [FromServices] IUserRegisterAccountUseCase UseCase) 
         {
             // Lógica para registrar um usuário...
 
             // Usando o UseCase como regra para registrar o usuário
-            await UseCase.ExecuteRegisterAccount(Request);
+            var Result = await UseCase.ExecuteRegisterAccount(Request);
 
-            return Created();
+            return Created(string.Empty, Result);
         }
     }
 }

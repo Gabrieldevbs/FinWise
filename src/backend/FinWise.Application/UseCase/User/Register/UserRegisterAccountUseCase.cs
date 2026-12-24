@@ -1,4 +1,5 @@
 ﻿using FinWise.Communication.Requests;
+using FinWise.Communication.Responses;
 using FinWise.Domain.Repositories;
 using FinWise.Domain.Repositories.User;
 using FinWise.Domain.Security.PasswordHashing;
@@ -21,7 +22,7 @@ namespace FinWise.Application.UseCase.User.Register
             _unitOfWork = UnitOfWork;
         }
 
-        public async Task ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
+        public async Task<ResponseRegisteredUserJson> ExecuteRegisterAccount(RequestRegisterUserAccountJson Request)
         {
             ValidateAndThrowOnFailure(Request);
 
@@ -34,6 +35,10 @@ namespace FinWise.Application.UseCase.User.Register
 
             await _unitOfWork.Commit(); //Serve para salvar as alterações no banco de dados, chamando o método Commit do UnitOfWork.
 
+            return new ResponseRegisteredUserJson
+            {
+                Name = NewUser.Name
+            };
         }
 
         private void ValidateAndThrowOnFailure(RequestRegisterUserAccountJson Request)
@@ -52,6 +57,7 @@ namespace FinWise.Application.UseCase.User.Register
 
                 throw new ErrorOnValidationException(MessageErrors);
             }
+
         }
         }
 }
